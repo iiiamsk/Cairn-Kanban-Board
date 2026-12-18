@@ -1,0 +1,1078 @@
+html, body { 
+    width: 100%;
+    height: 100%; 
+    font-family: "Bonheur Royale", cursive; 
+    background-color: var(--bg-primary);
+    overflow-x: hidden; 
+
+    /* REMOVE THE DEFAULT IN-BUILT SCROLLER PROVIDED ON EACH WEBSITE */ 
+    scrollbar-width: none; 
+
+    /* USER-SELECT: NONE disables users to select any text from the entire website! */ 
+    user-select: none; 
+    scroll-behavior: smooth; 
+} 
+
+body {
+    /* display: flex; */
+    align-items: flex-start;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    /* color: white;  */
+
+    /* font-family: "Didot", "Garamond", "Palatino", "Georgia", serif; */ 
+    font-family: helvetica; 
+}
+
+.main {
+    min-height: 100vh;
+    height: auto;
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
+
+    background: var(--bg-primary);
+    position: relative;
+    padding: var(--space-lg);
+}
+
+/* ___________________________________________________________________________________________________________ */
+/* =========================
+DESIGN TOKENS
+========================= */
+
+:root {
+    /* COLORS */
+    --primary: #1F6F68;
+    --secondary: #2E3A46;
+    --accent: #E8833A;
+    --bg-primary: #F6F4EF;
+    --bg-secondary: #ECE8E0;
+    --surface: #FFFFFF;
+
+    --primary-text: #1D2329;
+    --secondary-text: #4A545E;
+    --muted-text: #7C858E;
+
+    --border: #DDD8CE;
+    --success: #3E8E5A;
+    --warning: #D99A1E;
+    --error: #C8453B;
+
+     /* DARK THEME */
+    --primary-dark: #4FB3A9;
+    --secondary-dark: #8FA3B3;
+    --accent-dark: #F0974F;
+    --bg-primary-dark: #12171B;
+    --bg-secondary-dark: #181F24;
+    --surface-dark: #1F272D;
+
+    --primary-text-dark: #EDEAE3;
+    --secondary-text-dark: #B4BBC1;
+    --muted-text-dark: #7F8A93;
+    
+    --border-dark: #2E383F;
+    --success-dark: #5CB87A;
+    --warning-dark: #E8B04A;
+    --error-dark: #E5685E;
+
+    /* TYPOGRAPHY */
+    --font-heading: 'Sora', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    --text-xs:  clamp(0.70rem, 0.66rem + 0.15vw, 0.78rem);
+    --text-sm:  clamp(0.80rem, 0.76rem + 0.20vw, 0.90rem);
+    --text-md:  clamp(0.90rem, 0.86rem + 0.25vw, 1.02rem);
+    --text-lg:  clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+    --text-xl:  clamp(1.25rem, 1.10rem + 0.70vw, 1.65rem);
+    --text-2xl: clamp(1.60rem, 1.30rem + 1.30vw, 2.30rem);
+    --text-3xl: clamp(2.00rem, 1.50rem + 2.20vw, 3.20rem);
+    --text-4xl: clamp(2.50rem, 1.80rem + 3.20vw, 4.20rem);   /* hero heading */
+
+    --leading-tight: 1.15;
+    --leading-normal: 1.5;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --weight-extra: 800;
+    --weight-heavy: 900;
+
+    /* SPACING */
+    --space-2xs: 0.125rem;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-4xl: 6rem;
+    --space-5xl: 8rem;
+
+    /* FLUID GAPS (layout) */
+    --gap-card: clamp(0.6rem, 0.5rem + 0.5vw, 1rem);        /* between task cards */
+    --gap-column: clamp(0.75rem, 0.5rem + 1vw, 1.75rem);    /* between board columns */
+    --gap-section: clamp(3rem, 2rem + 5vw, 7rem);           /* home page sections */
+
+    /* TASK CARD */
+    --card-padding: clamp(0.85rem, 0.7rem + 0.6vw, 1.35rem);
+    --card-min-height: clamp(8.5rem, 7rem + 5vw, 12rem);
+    --card-title-size: var(--text-lg);
+    --card-desc-size: var(--text-sm);
+    --card-radius: var(--radius-lg);
+
+    /* TASK CARD DIMENSIONS */
+    /* TASK DIMENSIONS */
+    --task-size-xs:  clamp(3rem, 4vw, 5rem);
+    --task-size-sm:  clamp(5rem, 6vw, 7rem);
+    --task-size-md:  clamp(7rem, 8vw, 9rem);
+    --task-size-lg:  clamp(9rem, 10vw, 11rem);
+    --task-size-xl:  clamp(11rem, 12vw, 13rem);
+    --task-size-2xl: clamp(13rem, 14vw, 15rem);
+    --task-size-3xl: clamp(15rem, 16vw, 18rem);
+    --task-size-4xl: clamp(18rem, 19vw, 21rem);
+    --task-size-5xl: clamp(21rem, 22vw, 25rem);
+    --task-size-6xl: clamp(25rem, 26vw, 30rem);
+    --task-size-7xl: clamp(30rem, 32vw, 36rem);
+    --task-size-8xl: clamp(36rem, 38vw, 42rem);
+
+    /* LOGO DIMENSIONS */
+    /* LOGO DIMENSIONS */
+    --logo-size-xs:  clamp(2rem, 2.5vw, 2.75rem);
+    --logo-size-sm:  clamp(2.75rem, 3vw, 3.5rem);
+    --logo-size-md:  clamp(3.5rem, 4vw, 4.5rem);
+    --logo-size-lg:  clamp(4.5rem, 5vw, 5.5rem);
+    --logo-size-xl:  clamp(5.5rem, 6vw, 6.5rem);
+    --logo-size-2xl: clamp(6.5rem, 7vw, 7.5rem);
+    --logo-size-3xl: clamp(7.5rem, 8vw, 9rem);
+    --logo-size-4xl: clamp(9rem, 10vw, 11rem);
+    --logo-size-5xl: clamp(11rem, 12vw, 13rem);
+    --logo-size-6xl: clamp(13rem, 14vw, 15rem);
+    --logo-size-7xl: clamp(15rem, 16vw, 18rem);
+
+    /* MICRO LOGO DIMENSIONS */
+    --logo-micro-xs:  clamp(0.5rem, 0.6vw, 0.75rem);
+    --logo-micro-sm:  clamp(0.75rem, 0.8vw, 1rem);
+    --logo-micro-md:  clamp(1rem, 1vw, 1.25rem);
+    --logo-micro-lg:  clamp(1.25rem, 1.2vw, 1.5rem);
+    --logo-micro-xl:  clamp(1.5rem, 1.5vw, 1.75rem);
+    --logo-micro-2xl: clamp(1.75rem, 1.8vw, 2rem);
+    --logo-micro-3xl: clamp(2rem, 2vw, 2.25rem);
+    --logo-micro-4xl: clamp(2.25rem, 2.2vw, 2.5rem);
+
+    /* BOARD COLUMN */
+    --column-min-width: clamp(16rem, 22vw, 26rem);
+    --column-padding: clamp(0.75rem, 0.6rem + 0.6vw, 1.25rem);
+    --column-radius: var(--radius-xl);
+
+    /* CHIPS, PILLS, ICONS */
+    --pill-padding: 0.2rem 0.65rem;
+    --icon-sm: 1rem;
+    --icon-md: 1.25rem;
+    --icon-lg: 1.75rem;
+    --progress-height: 0.3rem;
+    --progress-width: clamp(3rem, 5vw, 4.5rem);
+    --avatar-size: clamp(2.2rem, 2rem + 0.5vw, 2.75rem);
+
+    /* LAYOUT */
+    --sidebar-width: clamp(14rem, 16.5vw, 18rem);
+    --sidebar-width-collapsed: 4.5rem;
+    --sidebar-width-mobile: min(80vw, 18rem);
+    --content-max: 90rem;
+    --content-padding: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    --header-height: clamp(4rem, 3.5rem + 1vw, 5rem);
+    --modal-width: min(92vw, 34rem);
+
+    /* RADIUS */
+    --radius-sm: 0.4rem;
+    --radius-md: 0.65rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.4rem;
+    --radius-pill: 999px;
+
+    /* SHADOWS */
+    --shadow-sm: 0 1px 2px rgba(29, 35, 41, 0.06);
+    --shadow-md: 0 4px 14px rgba(29, 35, 41, 0.08);
+    --shadow-lg: 0 14px 40px rgba(29, 35, 41, 0.14);
+    --shadow-drag: 0 18px 36px rgba(29, 35, 41, 0.22);
+
+    /* MOTION */
+    --dur-sm: 150ms;
+    --dur-md: 250ms;
+    --dur-lg: 400ms;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    /* Z-INDEX */
+    --z-sidebar: 20;
+    --z-dropdown: 30;
+    --z-modal: 50;
+    --z-toast: 60;
+}
+
+
+/* ___________________________________________________________________________________________________________ */
+.collection-1, .collection-2, .collection-3 {
+    padding: var(--space-lg);
+}
+
+
+.collection-1 .title {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-heavy);
+    color: var(--primary-text);
+}
+
+.collection-1 .subtitle {
+    font-size: var(--text-md);
+    font-weight: var(--weight-regular);
+    color: var(--secondary-text);
+}
+
+.collection-1 .collections {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+#collections-title {
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    font-size: var(--text-md);
+}
+
+.collection-1 .collection {
+    display: grid;
+    gap: var(--space-md);
+    background: var(--surface);
+    padding: var(--space-lg);
+    border-radius: var(--text-md);
+    width: 100%;
+}
+
+#collection-checkbox-symbol {
+    width: max-content;
+    padding: var(--space-md);
+    font-size: var(--text-2xl);
+    background: color-mix(in srgb, var(--muted-text) 10%, transparent);
+    border-radius: var(--text-md);
+}
+
+#collection-progress-symbol {
+    width: max-content;
+    padding: var(--space-md);
+    font-size: var(--text-2xl);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+    border-radius: var(--text-md);
+}
+
+#collection-check-symbol {
+    width: max-content;
+    padding: var(--space-md);
+    font-size: var(--text-2xl);
+    background: color-mix(in srgb, var(--success) 20%, transparent);
+    border-radius: var(--text-md);
+}
+
+#collection-schedule-symbol {
+    width: max-content;
+    padding: var(--space-md);
+    font-size: var(--text-2xl);
+    /* background: color-mix(in srgb, var(--accent) 20%, transparent); */
+    background: var(--accent);
+    border-radius: var(--text-md);
+}
+
+.collection-1 .collection-title {
+    font-size: var(--text-lg);
+    font-weight: 400;
+}
+
+.collection-1 .collection-count {
+    font-size: var(--text-xl);
+}
+
+.collection-1 .collection-count span {
+    font-size: var(--text-2xl);
+    background: none;
+    padding: 0;
+}
+
+.collection-1 .collection-desc {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-xs);
+    background: color-mix(in srgb, var(--success) 50%, transparent);
+    font-size: var(--text-md);
+    font-weight: 400;
+    border-radius: var(--text-md);
+    padding: auto var(--space-lg);
+    width: 100%;
+}
+
+.collection-1 .collection-desc span {
+    font-size: var(--text-md);
+    background: none;
+    padding: 0;
+}
+
+.collection-2 .collection-title {
+    font-weight: 800;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    font-size: var(--text-md);
+}
+
+.collection-2 .container,
+.collection-3 .container {
+    background: var(--surface);
+    padding: var(--space-lg);
+    border-radius: var(--text-md);
+}
+
+.collection-2 .container .middle {
+    display: flex;
+}
+
+.collection-2 #container-title,
+.collection-3 #container-title  {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-heavy);
+    color: var(--primary-text);
+}
+
+.collection-2 #container-subtitle,
+.collection-3 #container-subtitle  {
+    font-size: var(--text-md);
+    font-weight: var(--weight-regular);
+    color: var(--secondary-text);
+}
+
+.collection-2 .container .left {
+    display: grid;
+    /* width: 50%; */
+    border-right: 1px solid black;
+}
+
+.collection-2 .container .left .top {
+    display: flex;
+    margin: var(--space-lg) 0;
+}
+
+.collection-2 .container .left .top img {
+    width: var(--task-size-3xl);
+    position: relative;
+}
+
+.collection-2 .container .left .top .texts {
+    display: flex;
+    flex-direction: column;
+    margin-left: var(--space-2xl);
+}
+
+.collection-2 .container .left .top .text {
+    position: relative;
+    margin: var(--space-sm) 0;
+}
+
+.collection-2 .container .left .top .text::before {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 1px;
+    background: #888;
+    right: 100%;
+    top: 50%;
+}
+
+.collection-2 .container .left .top h1 {
+    font-size: var(--text-xl);
+}
+
+.collection-2 .container .left .top h2 {
+    font-size: var(--text-md);
+    font-weight: 400;
+}
+
+.collection-2 .container .left .bottom {
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    /* left: 0; */
+}
+
+.collection-2 .container .left .bottom h1 {
+    font-size: var(--text-2xl);
+}
+
+.collection-2 .container .left .bottom h2 {
+    font-size: var(--text-md);
+    font-weight: 400;
+}
+
+.collection-2 .container .right h1 {
+    font-size: var(--text-xl);
+}
+
+/* ----------------------------------------------------------PIE CHART---------------------------------------------------------- */
+/* ------------------------------------------------------- CAIRN GROWTH + PIE CHART ------------------------------------------------------- */
+
+.collection-2 .container .middle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.collection-2 .container .middle .left {
+    flex: 1;
+    min-width: 0;
+}
+
+.collection-2 .container .middle .right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#chartContainer {
+    width: 100%;
+    height: 300px;
+}
+/* ---------------------------------------------------------------------------------------------------------------------------- */
+.collection-3 .collection-title {
+    font-weight: 800;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    font-size: var(--text-md);
+}
+
+/* -------------------------------------------------------
+   WEEKLY CAIRN GROWTH TRAJECTORY
+------------------------------------------------------- */
+/* 
+.collection-3 {
+    width: 100%;
+}
+
+.collection-3 .container {
+    width: 100%;
+    background: var(--surface);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+}
+
+.collection-3 .growth-chart {
+    width: 100%;
+    height: 350px;
+    margin-top: var(--space-lg);
+}
+
+#growthChartContainer {
+    width: 100%;
+    height: 100%;
+}
+
+.collection-3 .chart-note {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--muted-text);
+    text-align: center;
+    margin-top: var(--space-sm);
+}
+ */
+
+
+/* =========================================================
+   COLLECTION 3 — CAIRN GROWTH TRAJECTORY
+   RESTORE + RESPONSIVE DESIGN
+========================================================= */
+
+
+/* =========================================================
+   COLLECTION 3 — CAIRN GROWTH TRAJECTORY
+========================================================= */
+
+.collection-3 {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding: var(--space-lg);
+}
+
+.collection-3 > .text {
+    width: 100%;
+    margin-bottom: var(--space-md);
+}
+
+.collection-3 .collection-title {
+    display: block;
+    width: 100%;
+    font-weight: var(--weight-bold);
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    font-size: var(--text-md);
+}
+
+.collection-3 .container {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding: var(--space-lg);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+}
+
+.collection-3 .container > .text {
+    width: 100%;
+    margin-bottom: var(--space-lg);
+}
+
+.collection-3 #container-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-heavy);
+    color: var(--primary-text);
+}
+
+.collection-3 #container-subtitle {
+    font-size: var(--text-md);
+    font-weight: var(--weight-regular);
+    color: var(--secondary-text);
+}
+
+.collection-3 .growth-chart {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: var(--task-size-5xl);
+    margin-top: var(--space-lg);
+}
+
+#growthChartContainer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+
+/* ___________________________________________________________________________________________________________ */
+/* RESPONSIVENESS */
+
+
+/* =========================================================
+   CAIRN DASHBOARD — COMPLETE RESPONSIVENESS
+========================================================= */
+
+
+/* LARGE DESKTOPS */
+@media (max-width: 1440px) {
+
+    .collection-1 .collections {
+        gap: var(--space-sm);
+    }
+
+    .collection-1 .collection {
+        padding: var(--space-md);
+    }
+
+}
+
+
+/* LAPTOPS */
+@media (max-width: 1200px) {
+
+    .collection-1 .collections {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .collection-2 .container .middle {
+        gap: var(--space-lg);
+    }
+
+}
+
+
+/* SMALL LAPTOPS */
+@media (max-width: 1024px) {
+
+    .main {
+        width: calc(100% - var(--sidebar-width-collapsed));
+        margin-left: var(--sidebar-width-collapsed);
+        padding: var(--space-md);
+    }
+
+    .collection-1,
+    .collection-2,
+    .collection-3 {
+        padding: var(--space-md);
+    }
+
+    .collection-2 .container .middle {
+        gap: var(--space-md);
+    }
+
+    #chartContainer {
+        height: var(--task-size-5xl);
+    }
+
+    .collection-3 .growth-chart {
+        height: var(--task-size-5xl);
+    }
+
+}
+
+
+/* TABLETS */
+@media (max-width: 769px) {
+
+    .collection-2 .container .middle {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .collection-2 .container .middle .left,
+    .collection-2 .container .middle .right {
+        width: 100%;
+        flex: none;
+    }
+
+    .collection-2 .container .middle .left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: var(--space-lg);
+    }
+
+    .collection-2 .container .middle .right {
+        padding-top: var(--space-md);
+    }
+
+    #chartContainer {
+        height: var(--task-size-5xl);
+    }
+
+    .collection-3 .growth-chart {
+        height: var(--task-size-5xl);
+    }
+
+}
+
+
+/* LARGE MOBILE */
+@media (max-width: 648px) {
+
+    .main {
+        padding: var(--space-sm);
+    }
+
+    .collection-1,
+    .collection-2,
+    .collection-3 {
+        padding: var(--space-sm);
+    }
+
+    .collection-2 .container,
+    .collection-3 .container {
+        padding: var(--space-md);
+    }
+
+    .collection-2 .container .left .top {
+        flex-wrap: wrap;
+        gap: var(--space-md);
+    }
+
+    .collection-2 .container .left .top .texts {
+        margin-left: var(--space-lg);
+    }
+
+}
+
+
+/* MOBILE */
+@media (max-width: 576px) {
+
+    .collection-1 .collections {
+        grid-template-columns: 1fr;
+    }
+
+    .collection-1 .collection {
+        padding: var(--space-md);
+    }
+
+    .collection-1 .title {
+        font-size: var(--text-xl);
+    }
+
+    .collection-2 .container .left .top {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .collection-2 .container .left .top img {
+        width: var(--task-size-2xl);
+    }
+
+    .collection-2 .container .left .top .texts {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .collection-2 .container .left .top .text::before {
+        display: none;
+    }
+
+    .collection-2 .container .left .bottom {
+        text-align: center;
+    }
+
+    .collection-2 .container .left .bottom h1 {
+        font-size: var(--text-xl);
+    }
+
+    #chartContainer {
+        height: var(--task-size-4xl);
+    }
+
+    .collection-3 .container {
+        padding: var(--space-sm);
+    }
+
+    .collection-3 .growth-chart {
+        height: var(--task-size-4xl);
+    }
+
+}
+
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+
+    .collection-1 .collection {
+        gap: var(--space-sm);
+    }
+
+    .collection-1 .collection-desc {
+        padding: var(--space-sm);
+    }
+
+    .collection-2 #container-title,
+    .collection-3 #container-title {
+        font-size: var(--text-xl);
+    }
+
+    .collection-2 #container-subtitle,
+    .collection-3 #container-subtitle {
+        font-size: var(--text-sm);
+    }
+
+    .collection-3 .growth-chart {
+        height: var(--task-size-3xl);
+    }
+
+}
+
+
+/* =========================================================
+   CAIRN DASHBOARD — RESPONSIVE OVERRIDES
+   Append at the END of cairn-dashboard.css
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   TABLETS & SMALL LAPTOPS — 1024px
+--------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+
+    
+
+    /* MAIN CONTENT */
+
+    .main {
+        width: calc(100% - var(--sidebar-width-collapsed));
+        margin-left: var(--sidebar-width-collapsed);
+        padding: var(--space-md);
+    }
+
+    /* COLLECTION 1 */
+
+    .collection-1 .collections {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+    }
+
+    /* COLLECTION 2 */
+
+    .collection-2 .container .middle {
+        gap: var(--space-md);
+    }
+
+    .collection-2 .container .middle .left,
+    .collection-2 .container .middle .right {
+        min-width: 0;
+    }
+
+    /* CHARTS */
+
+    #chartContainer {
+        height: 280px;
+    }
+
+    .collection-3 .growth-chart {
+        height: 300px;
+    }
+
+    #growthChartContainer {
+        height: 100%;
+    }
+
+   
+}
+
+
+/* ---------------------------------------------------------
+   TABLETS — 768px
+--------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    
+
+    /* MAIN CONTENT */
+
+    .main {
+        width: 100%;
+        margin-left: 0;
+        padding: var(--content-padding);
+    }
+
+    /* COLLECTION 1 */
+
+    .collection-1,
+    .collection-2,
+    .collection-3 {
+        padding: var(--space-md);
+    }
+
+    /* COLLECTION 2 — STACK LAYOUT */
+
+    .collection-2 .container .middle {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-xl);
+    }
+
+    .collection-2 .container .middle .left,
+    .collection-2 .container .middle .right {
+        width: 100%;
+        flex: none;
+    }
+
+    .collection-2 .container .middle .left {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: var(--space-lg);
+    }
+
+    .collection-2 .container .middle .right {
+        padding-top: var(--space-md);
+    }
+
+    .collection-2 .container .left .top {
+        justify-content: center;
+        gap: var(--space-xl);
+    }
+
+    .collection-2 .container .left .top .texts {
+        margin-left: 0;
+    }
+
+    /* CHARTS */
+
+    #chartContainer {
+        width: 100%;
+        height: 280px;
+    }
+
+    .collection-3 .growth-chart {
+        height: 280px;
+    }
+
+    
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE — 576px
+--------------------------------------------------------- */
+
+@media (max-width: 576px) {
+
+    
+
+    /* MAIN */
+
+    .main {
+        padding: var(--space-sm);
+    }
+
+    .collection-1,
+    .collection-2,
+    .collection-3 {
+        padding: var(--space-sm);
+    }
+
+    /* COLLECTION 1 */
+
+    .collection-1 .collections {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+    }
+
+    .collection-1 .collection {
+        padding: var(--space-lg);
+    }
+
+    .collection-1 .title {
+        font-size: var(--text-xl);
+    }
+
+    .collection-1 .subtitle {
+        font-size: var(--text-sm);
+        line-height: var(--leading-normal);
+    }
+
+    /* COLLECTION 2 */
+
+    .collection-2 .container {
+        padding: var(--space-md);
+    }
+
+    .collection-2 .container .left .top {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-md);
+    }
+
+    .collection-2 .container .left .top img {
+        width: var(--task-size-2xl);
+    }
+
+    .collection-2 .container .left .top .texts {
+        width: 100%;
+        margin: 0;
+    }
+
+    .collection-2 .container .left .top .text {
+        margin: var(--space-sm) 0;
+    }
+
+    .collection-2 .container .left .top .text::before {
+        display: none;
+    }
+
+    .collection-2 .container .left .bottom {
+        text-align: center;
+    }
+
+    .collection-2 .container .left .bottom h1 {
+        font-size: var(--text-xl);
+    }
+
+    .collection-2 .container .left .bottom h2 {
+        font-size: var(--text-sm);
+    }
+
+    /* CHARTS */
+
+    #chartContainer {
+        height: 250px;
+    }
+
+    .collection-3 .container {
+        padding: var(--space-md);
+    }
+
+    .collection-3 .growth-chart {
+        height: 250px;
+    }
+
+    
+}
+
+
+/* ---------------------------------------------------------
+   SMALL MOBILE — 400px
+--------------------------------------------------------- */
+
+@media (max-width: 400px) {
+
+    .sidebar {
+        padding: var(--space-sm);
+    }
+
+    #sidebar-pfp {
+        width: var(--logo-size-md);
+    }
+
+    .sidebar .buttons button span {
+        font-size: var(--text-md);
+    }
+
+    .collection-1 .collection {
+        padding: var(--space-md);
+    }
+
+    .collection-2 #container-title,
+    .collection-3 #container-title {
+        font-size: var(--text-xl);
+    }
+
+    .collection-2 #container-subtitle,
+    .collection-3 #container-subtitle {
+        font-size: var(--text-sm);
+    }
+
+    #chartContainer {
+        height: 220px;
+    }
+
+    .collection-3 .growth-chart {
+        height: 220px;
+    }
+
+   
+}
+
+
+/* ---------------------------------------------------------
+   DASHBOARD — GLOBAL OVERFLOW PROTECTION
+--------------------------------------------------------- */
+
+.main,
+.main *,
+.footer,
+.footer * {
+    min-width: 0;
+}
+
+.collection-1 img,
+.collection-2 img,
+.collection-3 img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.collection-1 .collection-desc {
+    min-height: 2rem;
+}
