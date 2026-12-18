@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cairn | Board</title>
+      <link rel="icon" type="image/x-icon" href="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Symbol.png?raw=true">
+    <link rel="stylesheet" href="cairn-board.css">
+    <link rel="stylesheet" href="cairn-dashboard.css">
+    <link rel="stylesheet" href="cairn-sidebar.css">
+    <link rel="stylesheet" href="cairn-footer-v2.css">
+    <!-- LINK TO FONTS.GOOGLE.COM/ICONS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Logo.png?raw=true" alt="" id="sidebar-pfp">
+        </div>
+        <div class="buttons">
+            <div class="title">
+                <h1>WORKSPACE</h1>
+            </div>
+            <button id="sidebar-home-btn">
+                <span class="material-symbols-outlined">home</span>
+                <h1>Home</h1>
+            </button>
+            <button id="sidebar-dashboard-btn">
+                <span class="material-symbols-outlined">dashboard</span> 
+                <h1>Dashboard</h1>
+            </button>
+            <button class="sidebar-board-btn active" id="sidebar-board-btn">
+                <span class="material-symbols-outlined">view_kanban</span>
+                <h1>Board</h1>
+            </button>
+            <button id="sidebar-projects-btn">
+                <span class="material-symbols-outlined">work</span> 
+                <h1>Projects</h1>
+            </button>
+            <!-- <button id="sidebar-archive-btn">
+                <span class="material-symbols-outlined">archive</span> 
+                <h1>Archive</h1>
+            </button> -->
+            <!-- <button id="sidebar-settings-btn">
+                <span class="material-symbols-outlined">settings</span> 
+                <h1>Settings</h1>
+            </button> -->
+        </div>
+        <div class="progress">
+            <div class="top">
+                <h1>Your cairn</h1>
+            </div>
+            <div class="middle">
+                <div class="left">
+                    <div class="tracker">
+                        <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Symbol%20Status%20Phase-1.webp?raw=true" alt="" id="sidebar-tracker-img">
+                    </div>
+                </div>
+                <div class="right">
+                    <h1 id="sidebar-tracker-text">
+                        <span id="sidebar-tracker-done">4</span>
+                        of 
+                        <span id="sidebar-tracker-total">12</span>
+                    </h1>
+                    <h2>tasks done</h2>
+                </div>
+            </div>
+            <div class="bottom">
+                <h1>Keep stacking, stone by stone.</h1>
+            </div>
+        </div>
+        <!-- <div class="pfp"></div> -->
+    </div>
+    
+    <div class="main">
+        <div class="board-container">
+            <div class="board-header">
+                <div class="left">
+                    <h1>Board</h1>
+                    <h2>
+                        <span id="board-header-tasks-count">• 12</span> tasks
+                        <span id="board-header-done-count">• 4</span> done 
+                        <span id="board-header-due-count">• 2</span> due this week
+                    </h2>
+                </div>
+                <div class="right">
+                    <button id="header-add-tasks-btn">
+                        <span class="material-symbols-outlined">add</span>
+                        Add task
+                    </button>
+                </div>
+            </div>
+            <div class="toolbar">
+                <button id="all-tasks-btn">All tasks</button>
+                <button id="high-priority-tasks-btn">High priority</button>
+                <button id="due-tasks-btn">Due this week</button>
+                <button id="pinned-tasks-btn">Pinned</button>
+            </div>
+            <div class="board-section">
+                <div class="board" id="to-do">
+                    <div class="widgets">
+                        <div class="left">
+                            <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/To%20Do%20Progress%20Indicator.png?raw=true" alt="">
+                            <h1>To-Do</h1>
+                            <h2 id="total-todo-count">5</h2>
+                        </div>
+                        <div class="right">
+                            <button id="add-todo-cards-btn">
+                                <span class="material-symbols-outlined">add</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="task-manager">
+                        <!-- <div class="task">
+                            <div class="top">
+                                <div class="left">
+                                    <div class="task-categories">
+                                        <h1 class="task-category">Design</h1>
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <div class="priority">
+                                        <span class="status-circle" data-priority="high"></span>
+                                        <h1 class="task-priority">High</h1>
+                                    </div>
+                                    <span class="material-symbols-outlined" id="task-star">kid_star</span>
+                                </div>
+                            </div>
+                            <div class="middle">
+                                <h1 class="task-title">Design landing page hero</h1>
+                                <h2 class="task-info">Sketch the hero layout and choose a headline that explains the three-state idea.</h2>
+                            </div>
+                            <div class="bottom">
+                                <h1 class="task-deadline">Dec 3</h1>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="board" id="doing">
+                     <div class="widgets">
+                        <div class="left">
+                            <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/To%20Do%20Progress%20Indicator.png?raw=true" alt="">
+                            <h1>Doing</h1>
+                            <h2 id="total-doing-count">5</h2>
+                        </div>
+                        <div class="right">
+                            <button id="add-doing-cards-btn">
+                                <span class="material-symbols-outlined">add</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="task-manager">
+                        <!-- <div class="task">
+                            <div class="top">
+                                <div class="left">
+                                    <div class="task-categories">
+                                        <h1 class="task-category">Design</h1>
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <div class="priority">
+                                        <span class="status-circle" data-priority="high"></span>
+                                        <h1 class="task-priority">High</h1>
+                                    </div>
+                                    <span class="material-symbols-outlined" id="task-star">kid_star</span>
+                                </div>
+                            </div>
+                            <div class="middle">
+                                <h1 class="task-title">Design landing page hero</h1>
+                                <h2 class="task-info">Sketch the hero layout and choose a headline that explains the three-state idea.</h2>
+                            </div>
+                            <div class="bottom">
+                                <h1 class="task-deadline">Dec 3</h1>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="board" id="done">
+                     <div class="widgets">
+                        <div class="left">
+                            <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/To%20Do%20Progress%20Indicator.png?raw=true" alt="">
+                            <h1>Done</h1>
+                            <h2 id="total-done-count">5</h2>
+                        </div>
+                        <div class="right">
+                            <button id="add-done-cards-btn">
+                                <span class="material-symbols-outlined">add</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="task-manager">
+                        <!-- <div class="task">
+                            <div class="top">
+                                <div class="left">
+                                    <div class="task-categories">
+                                        <h1 class="task-category">Design</h1>
+                                    </div>
+                                </div>
+                                <div class="right">
+                                    <div class="priority">
+                                        <span class="status-circle" data-priority="high"></span>
+                                        <h1 class="task-priority">High</h1>
+                                    </div>
+                                    <span class="material-symbols-outlined" id="task-star">kid_star</span>
+                                </div>
+                            </div>
+                            <div class="middle">
+                                <h1 class="task-title">Design landing page hero</h1>
+                                <h2 class="task-info">Sketch the hero layout and choose a headline that explains the three-state idea.</h2>
+                            </div>
+                            <div class="bottom">
+                                <h1 class="task-deadline">Dec 3</h1>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <form id="create-task-form" action="" method="POST">
+
+            <!-- FORM HEADER -->
+            <header class="task-form-header">
+
+                <div class="task-form-heading">
+                    <img
+                        src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Symbol.png?raw=true"
+                        alt="Cairn logo"
+                    >
+                    <h1>Create New Task</h1>
+                </div>
+
+                <div class="task-form-actions">
+                    <label class="pin-task">
+                        <input
+                            type="checkbox"
+                            name="isPinned"
+                            value="true"
+                            id="task-pinned"
+                        >
+                        <span>☆</span>
+                        Pin task
+                    </label>
+
+                    <button
+                        type="button"
+                        class="icon-btn"
+                        id="close-create-task-form-btn"
+                        aria-label="Close form"
+                    >
+                        &times;
+                    </button>
+                </div>
+
+            </header>
+
+            <hr class="form-divider">
+
+
+            <!-- BOARD COLUMN -->
+            <fieldset class="form-field">
+                <legend>Board Column</legend>
+
+                <div class="column-options">
+
+                    <label class="column-option">
+                        <input
+                            type="radio"
+                            name="boardColumn"
+                            value="To-Do"
+                            checked
+                            required
+                        >
+                        <span class="column-dot todo-dot"></span>
+                        <span>To-Do</span>
+                    </label>
+
+                    <label class="column-option">
+                        <input
+                            type="radio"
+                            name="boardColumn"
+                            value="Doing"
+                        >
+                        <span class="column-dot doing-dot"></span>
+                        <span>Doing</span>
+                    </label>
+
+                    <label class="column-option">
+                        <input
+                            type="radio"
+                            name="boardColumn"
+                            value="Done"
+                        >
+                        <span class="column-dot done-dot"></span>
+                        <span>Done</span>
+                    </label>
+
+                </div>
+            </fieldset>
+
+
+            <!-- TASK TITLE -->
+            <div class="form-field">
+                <label for="task-title-input">
+                    Task Title <span class="required-mark">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="task-title-input"
+                    name="title"
+                    placeholder="e.g., Build add-task modal"
+                    maxlength="120"
+                    required
+                >
+            </div>
+
+
+            <!-- CATEGORY AND PRIORITY -->
+            <div class="form-grid">
+
+                <!-- CATEGORY -->
+                <fieldset class="form-field">
+                    <legend>Category / Label</legend>
+
+                    <div class="category-options">
+
+                        <label class="category-pill design-pill">
+                            <input
+                                type="checkbox"
+                                name="categories"
+                                value="Design"
+                            >
+                            <span>Design</span>
+                        </label>
+
+                        <label class="category-pill dev-pill">
+                            <input
+                                type="checkbox"
+                                name="categories"
+                                value="Development"
+                            >
+                            <span>Dev</span>
+                        </label>
+
+                        <label class="category-pill study-pill">
+                            <input
+                                type="checkbox"
+                                name="categories"
+                                value="Study"
+                            >
+                            <span>Study</span>
+                        </label>
+
+                        <label class="category-pill setup-pill">
+                            <input
+                                type="checkbox"
+                                name="categories"
+                                value="Setup"
+                            >
+                            <span>Setup</span>
+                        </label>
+
+                        <button
+                            type="button"
+                            class="add-label-btn"
+                            id="add-task-label-btn"
+                        >
+                            + Add label
+                        </button>
+
+                    </div>
+                </fieldset>
+
+
+                <!-- PRIORITY -->
+                <fieldset class="form-field">
+                    <legend>Priority</legend>
+
+                    <div class="priority-options">
+
+                        <label class="priority-option high-priority">
+                            <input
+                                type="radio"
+                                name="priority"
+                                value="High"
+                            >
+                            <span class="priority-dot"></span>
+                            High
+                        </label>
+
+                        <label class="priority-option medium-priority">
+                            <input
+                                type="radio"
+                                name="priority"
+                                value="Medium"
+                                checked
+                            >
+                            <span class="priority-dot"></span>
+                            Medium
+                        </label>
+
+                        <label class="priority-option low-priority">
+                            <input
+                                type="radio"
+                                name="priority"
+                                value="Low"
+                            >
+                            <span class="priority-dot"></span>
+                            Low
+                        </label>
+
+                    </div>
+                </fieldset>
+
+            </div>
+
+
+            <!-- DUE DATE -->
+            <div class="form-field">
+                <label for="task-due-date">Due Date</label>
+
+                <div class="date-input-wrapper">
+                    <input
+                        type="date"
+                        id="task-due-date"
+                        name="dueDate"
+                    >
+                </div>
+            </div>
+
+
+            <!-- DESCRIPTION -->
+            <div class="form-field">
+                <label for="task-description">Description</label>
+
+                <textarea
+                    id="task-description"
+                    name="description"
+                    rows="3"
+                    maxlength="2000"
+                    placeholder="Add details, requirements, or links here... e.g., Form with title, description, priority, label and deadline fields."
+                ></textarea>
+            </div>
+
+
+            <!-- SUBTASKS -->
+            <fieldset class="form-field subtasks-field">
+                <legend>Subtasks (Checklist)</legend>
+
+                <p class="field-hint">
+                    Break tasks into smaller steps to track progress.
+                </p>
+
+                <div class="subtask-list" id="subtask-list">
+
+                    <div class="subtask-item">
+                        <input
+                            type="checkbox"
+                            class="subtask-completed"
+                            name="subtasks[0][completed]"
+                            value="true"
+                            id="subtask-completed-0"
+                        >
+
+                        <input
+                            type="text"
+                            name="subtasks[0][title]"
+                            id="subtask-title-0"
+                            placeholder="Design form layout and field spacing"
+                            aria-label="Subtask 1 title"
+                        >
+                    </div>
+
+                    <div class="subtask-item">
+                        <input
+                            type="checkbox"
+                            class="subtask-completed"
+                            name="subtasks[1][completed]"
+                            value="true"
+                            id="subtask-completed-1"
+                        >
+
+                        <input
+                            type="text"
+                            name="subtasks[1][title]"
+                            id="subtask-title-1"
+                            placeholder="Add column selector dropdown"
+                            aria-label="Subtask 2 title"
+                        >
+                    </div>
+
+                    <div class="subtask-item">
+                        <input
+                            type="checkbox"
+                            class="subtask-completed"
+                            name="subtasks[2][completed]"
+                            value="true"
+                            id="subtask-completed-2"
+                        >
+
+                        <input
+                            type="text"
+                            name="subtasks[2][title]"
+                            id="subtask-title-2"
+                            placeholder="Implement priority and category pills"
+                            aria-label="Subtask 3 title"
+                        >
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="add-subtask-btn"
+                    id="add-subtask-btn"
+                >
+                    + Add subtask
+                </button>
+
+            </fieldset>
+
+
+            <!-- FORM FOOTER -->
+            <footer class="task-form-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-cancel"
+                    id="cancel-create-task-btn"
+                >
+                    Cancel
+                </button>
+
+                <div class="footer-primary-actions">
+
+                    <button
+                        type="submit"
+                        class="btn btn-draft"
+                        name="submitAction"
+                        value="draft"
+                    >
+                        Save as draft
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-create"
+                        name="submitAction"
+                        value="create"
+                    >
+                        Create Task
+                    </button>
+
+                </div>
+
+            </footer>
+
+        </form>
+
+        
+        <form id="edit-task-form" action="" method="POST">
+
+            <!-- FORM HEADER -->
+            <header class="task-form-header">
+
+                <div class="task-form-heading">
+                    <img
+                        src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Symbol.png?raw=true"
+                        alt="Cairn logo"
+                    >
+                    <h1>Edit Task</h1>
+                </div>
+
+                <div class="task-form-actions">
+                    <label class="pin-task">
+                        <input
+                            type="checkbox"
+                            name="isPinned"
+                            value="true"
+                            id="edit-task-pinned"
+                        >
+                        <span>☆</span>
+                        Pin task
+                    </label>
+
+                    <button
+                        type="button"
+                        class="icon-btn"
+                        id="close-edit-task-form-btn"
+                        aria-label="Close form"
+                    >
+                        &times;
+                    </button>
+                </div>
+
+            </header>
+
+            <hr class="form-divider">
+
+            <!-- BOARD COLUMN -->
+            <fieldset class="form-field">
+                <legend>Board Column</legend>
+
+                <div class="column-options">
+
+                    <label class="column-option">
+                        <input
+                            type="radio"
+                            name="boardColumn"
+                            value="To-Do"
+                            checked
+                            required
+                        >
+                        <span class="column-dot todo-dot"></span>
+                        <span>To-Do</span>
+                    </label>
+
+                    <label class="column-option">
+                        <input
+                            type="radio"
+                            name="boardColumn"
+                            value="Doing"
+                        >
+                        <span class="column-dot doing-dot"></span>
+                        <span>Doing</span>
+                    </label>
+
+                    <label class="column-option">
+                        <input
+                            type="radio"
+                            name="boardColumn"
+                            value="Done"
+                        >
+                        <span class="column-dot done-dot"></span>
+                        <span>Done</span>
+                    </label>
+
+                </div>
+            </fieldset>
+
+            <!-- TASK TITLE -->
+            <div class="form-field">
+                <label for="edit-task-title-input">
+                    Task Title <span class="required-mark">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="edit-task-title-input"
+                    name="title"
+                    placeholder="e.g., Build add-task modal"
+                    maxlength="120"
+                    required
+                >
+            </div>
+
+            <!-- CATEGORY AND PRIORITY -->
+            <div class="form-grid">
+
+                <!-- CATEGORY -->
+                <fieldset class="form-field">
+                    <legend>Category / Label</legend>
+
+                    <div class="category-options">
+
+                        <label class="category-pill design-pill">
+                            <input
+                                type="checkbox"
+                                name="categories"
+                                value="Design"
+                            >
+                            <span>Design</span>
+                        </label>
+
+                        <label class="category-pill dev-pill">
+                            <input
+                                type="checkbox"
+                                name="categories"
+                                value="Development"
+                            >
+                            <span>Dev</span>
+                        </label>
+
+                        <label class="category-pill study-pill">
+                            <input
+                                type="checkbox"
+                                name="categories"
+                                value="Study"
+                            >
+                            <span>Study</span>
+                        </label>
+
+                        <label class="category-pill setup-pill">
+                            <input
+                                type="checkbox"
+                                name="categories"
+                                value="Setup"
+                            >
+                            <span>Setup</span>
+                        </label>
+
+                        <button
+                            type="button"
+                            class="add-label-btn"
+                            id="edit-add-task-label-btn"
+                        >
+                            + Add label
+                        </button>
+
+                    </div>
+                </fieldset>
+
+                <!-- PRIORITY -->
+                <fieldset class="form-field">
+                    <legend>Priority</legend>
+
+                    <div class="priority-options">
+
+                        <label class="priority-option high-priority">
+                            <input
+                                type="radio"
+                                name="priority"
+                                value="High"
+                            >
+                            <span class="priority-dot"></span>
+                            High
+                        </label>
+
+                        <label class="priority-option medium-priority">
+                            <input
+                                type="radio"
+                                name="priority"
+                                value="Medium"
+                                checked
+                            >
+                            <span class="priority-dot"></span>
+                            Medium
+                        </label>
+
+                        <label class="priority-option low-priority">
+                            <input
+                                type="radio"
+                                name="priority"
+                                value="Low"
+                            >
+                            <span class="priority-dot"></span>
+                            Low
+                        </label>
+
+                    </div>
+                </fieldset>
+
+            </div>
+
+            <!-- DUE DATE -->
+            <div class="form-field">
+                <label for="edit-task-due-date">Due Date</label>
+
+                <div class="date-input-wrapper">
+                    <input
+                        type="date"
+                        id="edit-task-due-date"
+                        name="dueDate"
+                    >
+                </div>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="form-field">
+                <label for="edit-task-description">Description</label>
+
+                <textarea
+                    id="edit-task-description"
+                    name="description"
+                    rows="3"
+                    maxlength="2000"
+                    placeholder="Add details, requirements, or links here... e.g., Form with title, description, priority, label and deadline fields."
+                ></textarea>
+            </div>
+
+            <!-- SUBTASKS -->
+            <fieldset class="form-field subtasks-field">
+                <legend>Subtasks (Checklist)</legend>
+
+                <p class="field-hint">
+                    Break tasks into smaller steps to track progress.
+                </p>
+
+                <div class="subtask-list" id="edit-subtask-list">
+
+                    <div class="subtask-item">
+                        <input
+                            type="checkbox"
+                            class="subtask-completed"
+                            name="subtasks[0][completed]"
+                            value="true"
+                            id="edit-subtask-completed-0"
+                        >
+
+                        <input
+                            type="text"
+                            name="subtasks[0][title]"
+                            id="edit-subtask-title-0"
+                            placeholder="Design form layout and field spacing"
+                            aria-label="Subtask 1 title"
+                        >
+                    </div>
+
+                    <div class="subtask-item">
+                        <input
+                            type="checkbox"
+                            class="subtask-completed"
+                            name="subtasks[1][completed]"
+                            value="true"
+                            id="edit-subtask-completed-1"
+                        >
+
+                        <input
+                            type="text"
+                            name="subtasks[1][title]"
+                            id="edit-subtask-title-1"
+                            placeholder="Add column selector dropdown"
+                            aria-label="Subtask 2 title"
+                        >
+                    </div>
+
+                    <div class="subtask-item">
+                        <input
+                            type="checkbox"
+                            class="subtask-completed"
+                            name="subtasks[2][completed]"
+                            value="true"
+                            id="edit-subtask-completed-2"
+                        >
+
+                        <input
+                            type="text"
+                            name="subtasks[2][title]"
+                            id="edit-subtask-title-2"
+                            placeholder="Implement priority and category pills"
+                            aria-label="Subtask 3 title"
+                        >
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="add-subtask-btn"
+                    id="edit-add-subtask-btn"
+                >
+                    + Add subtask
+                </button>
+
+            </fieldset>
+
+            <!-- FORM FOOTER -->
+            <footer class="task-form-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-cancel"
+                    id="edit-cancel-task-btn"
+                >
+                    Cancel
+                </button>
+
+                <div class="footer-primary-actions">
+
+                    <button
+                        type="submit"
+                        class="btn btn-draft"
+                        name="submitAction"
+                        value="draft"
+                    >
+                        Save as draft
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-create"
+                        name="submitAction"
+                        value="create"
+                    >
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </footer>
+
+        </form>
+
+
+    <!-- <form action="" id="create-label-form" method="POST">
+        <label for="">Hehe</label>
+        <input type="text" placeholder="Enter new label title">
+    </form> -->
+
+        <div class="task-created-toaster-msg">
+            <h1>Task created!</h1>
+        </div>
+
+        <div class="task-edited-toaster-msg">
+            <h1>Task edited!</h1>
+        </div>
+
+        <div class="task-deleted-toaster-msg">
+            <h1>Task deleted!</h1>
+        </div>
+
+        <div class="task-dragged-toaster-msg">
+            <h1>Task dragged!</h1>
+        </div>
+
+        <div class="open-task-view">
+            <div class="open-task-view-left">
+                <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Open%20Task%20View%20HERO.png?raw=true" alt="" id="open-task-view-banner">
+                <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Logo.png?raw=true" alt="" id="open-task-view-logo">
+                <h1>Plan. Organize. Achieve</h1>
+            </div>
+            <div class="open-task-view-right">
+                <div class="options">
+                    <div class="options-left">
+                        <div id="edit-task-btn" class="button">
+                            <span class="material-symbols-outlined">edit</span>
+                            <h3>Edit</h3>
+                        </div>
+                        <div id="delete-task-btn" class="button">
+                            <span class="material-symbols-outlined">delete</span>
+                            <h3>Delete</h3>
+                        </div>
+                    </div>
+                    <div class="options-right">
+                        <div id="close-open-task-view-btn">
+                            <span class="material-symbols-outlined">close</span>
+                        </div>
+                    </div>
+                        
+                </div>
+                <div class="open-task-view-right-top">
+                    <h1 class="open-task-view-title">Design landing page hero</h1>
+                    <h2 class="open-task-view-subtitle">
+                        Sketch the hero layout and choose a headline that explains the three-state idea.
+                        Sketch the hero layout and choose a headline that explains the three-state idea.
+                    </h2>
+                    <div class="open-task-view-category">
+                        <!-- <h1>Design</h1>
+                        <h1>Frontend</h1>
+                        <h1>Pinned</h1>
+                        <h1>Pinned</h1> -->
+                    </div>
+                </div>
+                <div class="open-task-view-right-middle">
+                    <h1 id="open-task-view-board">To-Do</h1>
+                    <h1 id="open-task-view-priority">High</h1>
+                    <h1 id="open-task-view-date">Dec 15, 2026</h1>
+                </div>
+                <div class="open-task-view-right-bottom">
+                    <h1>Subtasks</h1>
+                    <div class="open-task-view-subtasks">
+                        <div class="subtask">
+                            <input type="checkbox" id="subtask-1">
+                            <input type="text" id="subtask-text-1" value="" placeholder="Enter subtask...">
+                        </div>
+                        <div class="subtask">
+                            <input type="checkbox" id="subtask-1">
+                            <input type="text" id="subtask-text-2" value="" placeholder="Enter subtask...">
+                        </div>
+                        <div class="subtask">
+                            <input type="checkbox" id="subtask-1">
+                            <input type="text" id="subtask-text-3" value="" placeholder="Enter subtask...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    
+    <div class="footer">
+        <div class="top">
+            <div class="left" id="footer-logo">
+                <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Logo.png?raw=true" alt="">
+                <h1>Mark your progress</h1>
+            </div>
+            <div class="right">
+                <div class="col">
+                    <h1>WORKSPACE</h1>
+                    <a href="cairn-home.html">Home</a>
+                    <a href="cairn-dashboard.html">Dashboard</a>
+                    <a href="cairn-board.html">Board</a>
+                    <a href="cairn-projects.html">Projects</a>
+                    <!-- <a href="">Settings</a> -->
+                </div>
+                <div class="col">
+                    <h1>PROJECT</h1>
+                    <h2>Built with HTML, CSS and Javascript</h2>
+                    <h2>Data stays in your browser</h2>
+                    <h2>A portfolio demo, not a live service</h2>
+                </div>
+            </div>
+        </div>
+        <div class="bottom">
+            <h1>
+                <span class="material-symbols-outlined">copyright</span>
+                2026 Cairn. All rights reserved.
+            </h1>
+        </div>
+    </div>
+    <!-- <div class="footer">
+        <div class="left">
+            <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Logo.png?raw=true" alt="">
+        </div>
+        <div class="right"></div>
+    </div> -->
+
+    <script src="cairn-board.js"></script>
+    <script src="cairn-sidebar.js"></script>
+</body>
+</html>

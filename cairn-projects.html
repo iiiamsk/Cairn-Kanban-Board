@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cairn | Projects</title>
+      <link rel="icon" type="image/x-icon" href="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Symbol.png?raw=true">
+    <link rel="stylesheet" href="cairn-board.css">
+    <link rel="stylesheet" href="cairn-projects.css">
+    <link rel="stylesheet" href="cairn-footer-v2.css">
+    <link rel="stylesheet" href="cairn-sidebar.css">
+    <!-- LINK TO FONTS.GOOGLE.COM/ICONS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Logo.png?raw=true" alt="" id="sidebar-pfp">
+        </div>
+        <div class="buttons">
+            <div class="title">
+                <h1>WORKSPACE</h1>
+            </div>
+            <button id="sidebar-home-btn">
+                <span class="material-symbols-outlined">home</span>
+                <h1>Home</h1>
+            </button>
+            <button id="sidebar-dashboard-btn">
+                <span class="material-symbols-outlined">dashboard</span> 
+                <h1>Dashboard</h1>
+            </button>
+            <button id="sidebar-board-btn">
+                <span class="material-symbols-outlined">view_kanban</span>
+                <h1>Board</h1>
+            </button>
+            <button class="sidebar-board-btn active" id="sidebar-projects-btn">
+                <span class="material-symbols-outlined">work</span> 
+                <h1>Projects</h1>
+            </button>
+            <!-- <button id="sidebar-archive-btn">
+                <span class="material-symbols-outlined">archive</span> 
+                <h1>Archive</h1>
+            </button> -->
+            <!-- <button id="sidebar-settings-btn">
+                <span class="material-symbols-outlined">settings</span> 
+                <h1>Settings</h1>
+            </button> -->
+        </div>
+        <div class="progress">
+            <div class="top">
+                <h1>Your cairn</h1>
+            </div>
+            <div class="middle">
+                <div class="left">
+                    <div class="tracker">
+                        <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Symbol%20Status%20Phase-1.webp?raw=true" alt="" id="sidebar-tracker-img">
+                    </div>
+                </div>
+                <div class="right">
+                    <h1 id="sidebar-tracker-text">
+                        <span id="sidebar-tracker-done">4</span>
+                        of 
+                        <span id="sidebar-tracker-total">12</span>
+                    </h1>
+                    <h2>tasks done</h2>
+                </div>
+            </div>
+            <div class="bottom">
+                <h1>Keep stacking, stone by stone.</h1>
+            </div>
+        </div>
+        <!-- <div class="pfp"></div> -->
+    </div>
+    
+    <div class="main">
+        <div class="projects-header">
+            <h1 class="projects-title">Projects & Connect</h1>
+            <h2 class="projects-subtitle">Check out my other projects, portfolio work, and where to find me online.</h2>
+        </div>
+        
+        <h1 id="socials-title">LET'S CONNECT</h1>
+        <div class="socials">
+            <div class="up">
+                <div class="social">
+                    <div class="top">
+                        <div class="connection">
+                            <div class="left">
+                                <i class="fa-brands fa-square-github"></i>
+                            </div>
+                            <div class="right">
+                                <h1>Github</h1>
+                                <h2>@iiiamsk</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom">
+                        <h1>Open-source repositories & vanilla JS builds</h1>
+                        <button id="github-btn">Visit Github
+                            <span class="material-symbols-outlined">keyboard_arrow_right</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="social">
+                    <div class="top">
+                        <div class="connection">
+                            <div class="left">
+                                <i class="fa-brands fa-linkedin" style="color: rgb(0, 0, 0);"></i>
+                            </div>
+                            <div class="right">
+                                <h1>LinkedIn</h1>
+                                <h2>shubhamkanyal</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom">
+                        <h1>Let's connect and talk web development</h1>
+                        <button id="linkedin-btn">Connect on LinkedIn
+                            <span class="material-symbols-outlined">keyboard_arrow_right</span>
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="down">
+                <div class="social">
+                    <div class="top">
+                        <div class="connection">
+                            <div class="left">
+                                <i class="fa-brands fa-square-instagram" style="color: rgb(0, 0, 0);"></i>
+                            </div>
+                            <div class="right">
+                                <h1>Instagram</h1>
+                                <h2>@iiiamsk</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bottom">
+                        <h1>Life beyond the keyboard</h1>
+                        <button id="instagram-btn">Say hello
+                            <span class="material-symbols-outlined">keyboard_arrow_right</span>
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <h1 id="projects-title">FEATURED PROJECTS</h1>
+        <div class="projects">
+            <div class="project">
+                <h1 id="project-title">Cairn-Kanban Board</h1>
+                <div class="skills">
+                    <h1 class="skill">Vanilla JS</h1>
+                    <h1 class="skill">localStorage</h1>
+                    <h1 class="skill">Drag & Drop</h1>
+                    <!-- <h1 class="skill">Active</h1> -->
+                </div>
+                <h2 id="project-desc">
+                    A calm, intuitive, and visually engaging, client-side Kanban board designed to make task management feel more rewarding. Cairn visualizes task progression through a series of stones, turning everyday productivity into a simple, visual journey of steady progress.
+                </h2>
+                <div class="project-buttons">
+                    <button id="cairn-github-btn">
+                        <i class="fa-brands fa-github"></i>
+                        Github Repo
+                    </button>
+                </div>
+            </div>
+            <div class="project">
+                <h1 id="project-title">CardVault</h1>
+                <div class="skills">
+                    <h1 class="skill">Vanilla JS</h1>
+                    <h1 class="skill">localStorage</h1>
+                    <!-- <h1 class="skill">Drag & Drop</h1> -->
+                    <!-- <h1 class="skill">Active</h1> -->
+                </div>
+                <h2 id="project-desc">
+                    CARDVAULT – A sleek, intuitive, and interactive card management application designed to make organizing and managing digital cards effortless. Combining a clean visual experience with seamless interactions, CardVault transforms everyday card management into a simple, organized, and engaging experience.
+                </h2>
+                <div class="project-buttons">
+                    <button id="cardvault-github-btn">
+                        <i class="fa-brands fa-github"></i>
+                        Github Repo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="footer">
+        <div class="top">
+            <div class="left" id="footer-logo">
+                <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Logo.png?raw=true" alt="">
+                <h1>Mark your progress</h1>
+            </div>
+            <div class="right">
+                <div class="col">
+                    <h1>WORKSPACE</h1>
+                    <a href="cairn-home.html">Home</a>
+                    <a href="cairn-dashboard.html">Dashboard</a>
+                    <a href="cairn-board.html">Board</a>
+                    <a href="cairn-projects.html">Projects</a>
+                    <!-- <a href="">Settings</a> -->
+                </div>
+                <div class="col">
+                    <h1>PROJECT</h1>
+                    <h2>Built with HTML, CSS and Javascript</h2>
+                    <h2>Data stays in your browser</h2>
+                    <h2>A portfolio demo, not a live service</h2>
+                </div>
+            </div>
+        </div>
+        <div class="bottom">
+            <h1>
+                <span class="material-symbols-outlined">copyright</span>
+                2026 Cairn. All rights reserved.
+            </h1>
+        </div>
+    </div>
+
+    <!-- <div class="footer">
+        <div class="left">
+            <img src="https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Logo.png?raw=true" alt="">
+        </div>
+        <div class="right"></div>
+    </div> -->
+
+    <script src="cairn-projects.js"></script>
+    <script src="cairn-sidebar.js"></script>
+    
+    <!-- LINK TO FONT-AWESOME FOR COMPANY ICONS -->
+    <script src="https://kit.fontawesome.com/106f39709c.js" crossorigin="anonymous"></script>
+</body>
+</html>
+
+
