@@ -45,11 +45,11 @@ CAIRN is a responsive web application designed to help users organize, manage an
 
 ### Desktop View
 
-[CAIRN Desktop](YOUR_DESKTOP_SCREENSHOT_URL)
+[CAIRN Desktop](https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Sceenshot.png?raw=true)
 
 ### Mobile View
 
-[CAIRN Mobile](YOUR_MOBILE_SCREENSHOT_URL)
+[CAIRN Mobile]([YOUR_MOBILE_SCREENSHOT_URL](https://github.com/iiiamsk/Cairn-Kanban-Board/blob/ASSETS/Cairn%20Sceenshot.png?raw=true))
 
 ## Getting Started
 
