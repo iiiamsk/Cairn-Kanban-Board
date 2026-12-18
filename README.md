@@ -55,7 +55,7 @@ CAIRN is a responsive web application designed to help users organize, manage an
 
 1. Clone this repository:
 
-   `git clone YOUR_REPOSITORY_URL`
+   `git clone https://github.com/iiiamsk/Cairn-Kanban-Board/blob/main/README.md`
 2. Open the project folder.
 3. Open the main HTML entry point using your browser or VS Code Live Server.
 
